@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descubra a Palavra</title>
+<style>
+
+body{
+    font-family: Arial;
+    text-align: center;
+    margin-top: 40px;
+}
+
+input{
+    padding: 10px;
+    margin: 5px;
+}
+
+button{
+    padding: 10px 15px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#Link{
+
+    margin-top: 30px;
+
+}
+
+#Link button{
+
+    margin: 10px;
+
+}
+
+#palavraOculta{
+    font-size: 40px;
+    letter-spacing: 10px;
+    margin: 20px;
+}
+
+#mensagem{
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Descubra a Palavra</h1>
+
+<h2>Jogador 1</h2>
+
+<input 
+type="password" 
+id="palavra" 
+placeholder="Digite a palavra secreta"
+>
+
+<br>
+
+<input 
+type="text" 
+id="dica" 
+placeholder="Digite uma dica"
+>
+
+<br>
+
+<button onclick="iniciarJogo()">
+    Enviar
+</button>
+
+<hr>
+
+<h2>Jogador 2</h2>
+
+<p id="mostrarDica"></p>
+
+<div id="palavraOculta"></div>
+
+<h3 id="mensagem"></h3>
+
+<button onclick="chutar()">
+    Chutar
+</button>
+
+<script>
+
+let palavraSecreta = "";
+
+let palavraEscondida = [];
+
+
+
+function iniciarJogo(){
+
+    palavraSecreta = document
+    .getElementById("palavra")
+    .value
+    .toLowerCase()
+    .trim();
+
+
+
+    let dica = document
+    .getElementById("dica")
+    .value;
+
+
+
+    if(palavraSecreta === ""){
+
+        alert("Digite uma palavra!");
+        return;
+
+    }
+
+
+
+    palavraEscondida = [];
+
+
+
+    for(let i = 0; i < palavraSecreta.length; i++){
+
+        palavraEscondida.push("_");
+
+    }
+
+
+
+    document.getElementById("mostrarDica")
+    .innerHTML = "Dica: " + dica;
+
+
+
+    document.getElementById("palavraOculta")
+    .innerHTML = palavraEscondida.join(" ");
+
+
+
+    document.getElementById("mensagem")
+    .innerHTML = "";
+
+}
+
+
+
+function chutar(){
+
+
+
+    let tentativa = prompt("Digite uma letra ou palavra:");
+
+
+
+    if(tentativa === null || tentativa === ""){
+
+        return;
+
+    }
+
+
+
+    tentativa = tentativa.toLowerCase().trim();
+
+
+
+
+    
+    if(tentativa.length === 1){
+
+        for(let i = 0; i < palavraSecreta.length; i++){
+
+            if(tentativa === palavraSecreta[i]){
+
+                palavraEscondida[i] = palavraSecreta[i];
+
+            }
+
+        }
+
+    }
+
+
+
+    
+    else{
+
+        for(let i = 0; i < palavraSecreta.length; i++){
+
+            if(tentativa[i] === palavraSecreta[i]){
+
+                palavraEscondida[i] = palavraSecreta[i];
+
+            }
+
+        }
+
+    }
+
+
+
+
+    document.getElementById("palavraOculta")
+    .innerHTML = palavraEscondida.join(" ");
+
+
+
+
+    let palavraAtual = palavraEscondida.join("");
+
+
+
+    if(palavraAtual === palavraSecreta){
+
+        document.getElementById("mensagem")
+        .innerHTML = "🎉 Parabéns! Você descobriu a palavra!";
+
+    }else{
+
+        document.getElementById("mensagem")
+        .innerHTML = "❌ Continue tentando!";
+
+    }
+
+}
+
+</script>
+
+<div id="Link">
+
+<H2>Menu e outro jogo</H2>
+
+    <a href="index.html">
+        <button>Menu</button>
+    </a>
+
+    <a href="dados.html">
+        <button>Rolar um Dado</button>
+    </a>
+
+</div>
+
+</body>
+</html>

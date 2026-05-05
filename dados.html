@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rolar um Dado</title>
+<style>
+
+body{
+    font-family: Arial;
+    text-align: center;
+    margin-top: 100px;
+}
+
+#Link{
+
+    margin-top: 30px;
+
+}
+
+#Link button{
+
+    margin: 10px;
+
+}
+
+#resultado{
+    font-size: 100px;
+    margin: 20px;
+}
+
+button{
+    padding: 12px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Rolar um Dado</h1>
+
+<div id="resultado">⚀</div>
+
+<button onclick="rolarDado()">
+    Rolar dado
+</button>
+
+<script>
+
+function rolarDado(){
+
+    let numero = Math.floor(Math.random() * 6);
+
+    let dados = [
+        "⚀",
+        "⚁",
+        "⚂",
+        "⚃",
+        "⚄",
+        "⚅"
+    ];
+
+    document.getElementById("resultado").innerHTML = dados[numero];
+
+}
+
+</script>
+
+<div id="Link">
+
+<H2>Menu e outro jogo</H2>
+
+    <a href="index.html">
+        <button>Menu</button>
+    </a>
+
+    <a href="descubra.html">
+        <button>Descubra a Palavra</button>
+    </a>
+
+</div>
+
+</body>
+</html>
